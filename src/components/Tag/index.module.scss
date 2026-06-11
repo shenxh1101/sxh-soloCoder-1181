@@ -1,0 +1,70 @@
+@use '@/styles/variables.scss' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-xs;
+  white-space: nowrap;
+}
+
+.tagText {
+  font-size: $font-size-xs;
+  line-height: 1;
+}
+
+.tagSm {
+  padding: 6rpx 12rpx;
+  .tagText {
+    font-size: 22rpx;
+  }
+}
+
+.tagMd {
+  padding: 10rpx 20rpx;
+  .tagText {
+    font-size: $font-size-sm;
+  }
+}
+
+.tagDefault {
+  background-color: $color-bg-gray;
+  .tagText {
+    color: $color-text-secondary;
+  }
+}
+
+.tagPrimary {
+  background-color: $color-primary-bg;
+  .tagText {
+    color: $color-primary;
+  }
+}
+
+.tagSuccess {
+  background-color: $color-success-bg;
+  .tagText {
+    color: $color-success;
+  }
+}
+
+.tagWarning {
+  background-color: $color-warning-bg;
+  .tagText {
+    color: $color-warning;
+  }
+}
+
+.tagDanger {
+  background-color: $color-error-bg;
+  .tagText {
+    color: $color-error;
+  }
+}
+
+.tagHot {
+  background: linear-gradient(135deg, $color-hot 0%, $color-warning 100%);
+  .tagText {
+    color: $color-text-white;
+  }
+}

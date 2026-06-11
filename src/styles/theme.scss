@@ -1,0 +1,46 @@
+// ============================================
+// 主题配色变量 - 求职招聘小程序
+// ============================================
+
+// 品牌主题色：专业蓝（信任、专业）
+$color-primary: #2563EB;
+$color-primary-light: #3B82F6;
+$color-primary-dark: #1D4ED8;
+$color-primary-bg: #EFF6FF;
+
+// 功能色
+$color-success: #10B981;
+$color-success-bg: #ECFDF5;
+$color-warning: #F59E0B;
+$color-warning-bg: #FFFBEB;
+$color-error: #EF4444;
+$color-error-bg: #FEF2F2;
+$color-info: #2563EB;
+$color-info-bg: #EFF6FF;
+
+// 通用别名（与业界命名兼容）
+$color-danger: $color-error;
+$color-danger-bg: $color-error-bg;
+
+// 业务色
+$color-salary: #EF4444;
+$color-tag-bg: #EFF6FF;
+$color-hot: #F97316;
+
+// 背景色
+$color-bg-page: #F8FAFC;
+$color-bg-card: #FFFFFF;
+$color-bg-hover: #F1F5F9;
+$color-bg-gray: #F1F5F9;
+
+// 文本色
+$color-text-primary: #0F172A;
+$color-text-secondary: #475569;
+$color-text-tertiary: #94A3B8;
+$color-text-disabled: #CBD5E1;
+$color-text-white: #FFFFFF;
+$color-text-link: #2563EB;
+
+// 边框色
+$color-border: #E2E8F0;
+$color-divider: #F1F5F9;

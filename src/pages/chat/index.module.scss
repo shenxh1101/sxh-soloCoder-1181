@@ -1,0 +1,221 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: #F1F5F9;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatList {
+  flex: 1;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+.messageRow {
+  display: flex;
+  margin-bottom: $spacing-lg;
+  align-items: flex-end;
+
+  &.self {
+    flex-direction: row-reverse;
+  }
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-round;
+  background-color: $color-bg-gray;
+  flex-shrink: 0;
+}
+
+.messageContent {
+  max-width: 520rpx;
+  margin: 0 $spacing-sm;
+}
+
+.messageBubble {
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  background-color: $color-bg-card;
+  position: relative;
+  word-break: break-word;
+  box-shadow: $shadow-card;
+
+  .self & {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+}
+
+.messageText {
+  font-size: $font-size-md;
+  line-height: 1.6;
+  color: $color-text-primary;
+
+  .self & {
+    color: $color-text-white;
+  }
+}
+
+.timeText {
+  text-align: center;
+  font-size: $font-size-xs;
+  color: $color-text-disabled;
+  margin: $spacing-md 0;
+}
+
+.jobCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+}
+
+.jobCardHeader {
+  display: flex;
+  padding: $spacing-md;
+  gap: $spacing-sm;
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+}
+
+.jobCardLogo {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-sm;
+  background-color: #fff;
+  flex-shrink: 0;
+}
+
+.jobCardInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.jobCardTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 6rpx;
+  @include text-ellipsis;
+  display: block;
+}
+
+.jobCardCompany {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  @include text-ellipsis;
+  display: block;
+}
+
+.jobCardSalary {
+  padding: $spacing-xs $spacing-md 0;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-salary;
+}
+
+.jobCardMeta {
+  display: flex;
+  justify-content: space-between;
+  padding: $spacing-sm $spacing-md $spacing-md;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.jobCardAction {
+  padding: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+  text-align: center;
+  font-size: $font-size-md;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.inputBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc($spacing-md + env(safe-area-inset-bottom));
+  background-color: $color-bg-card;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  border-top: 1rpx solid $color-divider;
+  z-index: 100;
+}
+
+.iconBtn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-round;
+  background-color: $color-bg-gray;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  flex-shrink: 0;
+
+  &:active {
+    background-color: $color-primary-bg;
+  }
+}
+
+.inputWrap {
+  flex: 1;
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: 72rpx;
+  background-color: $color-bg-gray;
+  border-radius: $radius-button;
+  padding: 0 $spacing-lg;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+}
+
+.sendBtn {
+  height: 72rpx;
+  padding: 0 $spacing-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-button;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.headerActions {
+  position: fixed;
+  right: $page-padding;
+  top: calc(env(safe-area-inset-top) + 12rpx);
+  z-index: 50;
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.headerBtn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  box-shadow: $shadow-card;
+}

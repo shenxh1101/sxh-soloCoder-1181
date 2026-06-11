@@ -1,0 +1,185 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+}
+
+.header {
+  background: linear-gradient(180deg, $color-primary 0%, $color-primary-light 100%);
+  padding: 32rpx $page-padding 48rpx;
+  padding-top: calc(32rpx + env(safe-area-inset-top));
+}
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+}
+
+.welcomeText {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-white;
+}
+
+.subText {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 6rpx;
+  display: block;
+}
+
+.headerActions {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.headerIcon {
+  width: 72rpx;
+  height: 72rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  backdrop-filter: blur(10px);
+
+  &:active {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.searchArea {
+  margin-bottom: -8rpx;
+}
+
+.filterSection {
+  background-color: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  border-bottom-left-radius: $radius-lg;
+  border-bottom-right-radius: $radius-lg;
+  margin: 0 $page-padding $spacing-md;
+  margin-top: -24rpx;
+  box-shadow: $shadow-card;
+}
+
+.filterTabs {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.filterTab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  padding: $spacing-sm 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  border-bottom: 3rpx solid transparent;
+  transition: all $transition-fast;
+}
+
+.filterTabActive {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+  border-bottom-color: $color-primary;
+}
+
+.filterTabIcon {
+  font-size: 24rpx;
+}
+
+.quickFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.quickFilterItem {
+  padding: $spacing-xs $spacing-md;
+  background-color: $color-bg-gray;
+  border-radius: $radius-button;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.quickFilterItemActive {
+  background-color: $color-primary-bg;
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.listContainer {
+  padding: 0 $page-padding calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.listTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 6rpx;
+    height: 28rpx;
+    background-color: $color-primary;
+    border-radius: 3rpx;
+    margin-right: $spacing-sm;
+    vertical-align: middle;
+  }
+}
+
+.listCount {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.loading {
+  text-align: center;
+  padding: $spacing-lg 0;
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+}
+
+.floatingBtn {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(180rpx + env(safe-area-inset-bottom));
+  width: 96rpx;
+  height: 96rpx;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-float;
+  z-index: 100;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.floatingIcon {
+  font-size: 40rpx;
+}

@@ -1,0 +1,316 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+.statusCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  padding: $spacing-xl $page-padding;
+  padding-top: calc($spacing-lg + env(safe-area-inset-top));
+  position: relative;
+
+  &.success { background: linear-gradient(135deg, #10B981 0%, #059669 100%); }
+  &.fail { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+  &.cancel { background: linear-gradient(135deg, #94A3B8 0%, #64748B 100%); }
+  &.pending { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+}
+
+.statusTop {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-lg;
+}
+
+.statusIcon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: $radius-round;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: $spacing-md;
+  font-size: 48rpx;
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+
+.statusInfo {
+  flex: 1;
+}
+
+.statusLabel {
+  font-size: 40rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: $spacing-xs;
+  display: block;
+}
+
+.statusDesc {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.countdown {
+  margin-top: $spacing-lg;
+  padding: $spacing-md $spacing-lg;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: $radius-lg;
+  display: flex;
+  justify-content: space-around;
+}
+
+.countdownItem {
+  text-align: center;
+}
+
+.countdownValue {
+  font-size: 36rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: 4rpx;
+  display: block;
+  font-family: 'Courier New', monospace;
+}
+
+.countdownLabel {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sectionCard {
+  background-color: $color-bg-card;
+  margin: $spacing-md $page-padding;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 6rpx;
+    height: 32rpx;
+    background: linear-gradient(180deg, $color-primary 0%, $color-primary-light 100%);
+    border-radius: 3rpx;
+    margin-right: $spacing-sm;
+  }
+}
+
+.infoRow {
+  display: flex;
+  padding: $spacing-sm 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.infoLabel {
+  width: 160rpx;
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  flex-shrink: 0;
+}
+
+.infoValue {
+  flex: 1;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.highlight {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.salaryHighlight {
+  color: $color-salary;
+  font-weight: $font-weight-bold;
+}
+
+.jobBrief {
+  display: flex;
+  align-items: center;
+}
+
+.companyLogo {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-sm;
+  background-color: $color-bg-gray;
+  margin-right: $spacing-md;
+  flex-shrink: 0;
+}
+
+.jobInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.jobTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 6rpx;
+  @include text-ellipsis;
+  display: block;
+}
+
+.companyName {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.timeline {
+  position: relative;
+  padding-left: $spacing-xl;
+}
+
+.timelineItem {
+  position: relative;
+  padding-bottom: $spacing-lg;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -$spacing-xl;
+    top: 12rpx;
+    width: 20rpx;
+    height: 20rpx;
+    border-radius: $radius-round;
+    background-color: $color-primary;
+    border: 4rpx solid $color-primary-bg;
+    transform: translateX(-7rpx);
+    z-index: 2;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -$spacing-xl;
+    top: 36rpx;
+    bottom: -$spacing-sm;
+    width: 2rpx;
+    background-color: $color-divider;
+    transform: translateX(0);
+  }
+
+  &:last-child::after {
+    display: none;
+  }
+
+  &.completed::before {
+    background-color: $color-success;
+    border-color: $color-success-bg;
+  }
+
+  &.fail::before {
+    background-color: $color-danger;
+    border-color: $color-danger-bg;
+  }
+}
+
+.timelineTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 6rpx;
+}
+
+.timelineTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: 6rpx;
+}
+
+.timelineDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.5;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 160rpx;
+  background-color: $color-bg-gray;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: 1.6;
+  margin-bottom: $spacing-md;
+}
+
+.bottomBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc($spacing-md + env(safe-area-inset-bottom));
+  background-color: $color-bg-card;
+  display: flex;
+  gap: $spacing-md;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.btn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  border-radius: $radius-button;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+}
+
+.btnOutline {
+  background-color: $color-bg-card;
+  color: $color-primary;
+  border: 2rpx solid $color-primary;
+}
+
+.btnDanger {
+  background-color: $color-bg-card;
+  color: $color-danger;
+  border: 2rpx solid $color-danger;
+}
+
+.btnPrimary {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  box-shadow: 0 6rpx 20rpx rgba(37, 99, 235, 0.3);
+}
+
+.btnSuccess {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: $color-text-white;
+  box-shadow: 0 6rpx 20rpx rgba(16, 185, 129, 0.3);
+}

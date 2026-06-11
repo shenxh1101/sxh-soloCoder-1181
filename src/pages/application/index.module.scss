@@ -1,0 +1,177 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background-color: $color-bg-page;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tabsWrap {
+  position: sticky;
+  top: 0;
+  background-color: $color-bg-card;
+  z-index: 50;
+  padding: 0 $page-padding;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.tabs {
+  display: flex;
+  gap: $spacing-xl;
+}
+
+.tabItem {
+  position: relative;
+  padding: $spacing-lg 0;
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  transition: color $transition-base;
+
+  &.active {
+    color: $color-text-primary;
+    font-weight: $font-weight-semibold;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 16rpx;
+      transform: translateX(-50%);
+      width: 48rpx;
+      height: 6rpx;
+      background: linear-gradient(90deg, $color-primary 0%, $color-primary-light 100%);
+      border-radius: 3rpx;
+    }
+  }
+}
+
+.listWrap {
+  padding: $spacing-md $page-padding;
+}
+
+.appCard {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  position: relative;
+  overflow: hidden;
+}
+
+.statusBadge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6rpx;
+  height: 100%;
+  border-radius: $radius-lg 0 0 $radius-lg;
+
+  &.pending { background-color: $color-warning; }
+  &.review { background-color: $color-primary; }
+  &.interview { background-color: $color-info; }
+  &.offer { background-color: $color-success; }
+  &.reject { background-color: $color-danger; }
+}
+
+.statusRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-sm;
+  padding-left: $spacing-xs;
+}
+
+.jobInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.jobTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 6rpx;
+  display: block;
+  @include text-ellipsis;
+}
+
+.companyName {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.statusTag {
+  margin-left: $spacing-sm;
+  flex-shrink: 0;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: $spacing-sm 0;
+  padding-left: $spacing-xs;
+}
+
+.salary {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-salary;
+}
+
+.appTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.candidateRow {
+  display: flex;
+  align-items: center;
+  margin-top: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1rpx solid $color-divider;
+  padding-left: $spacing-xs;
+}
+
+.avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-round;
+  background-color: $color-bg-gray;
+  margin-right: $spacing-sm;
+  flex-shrink: 0;
+}
+
+.candidateInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.candidateName {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.candidateMeta {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  @include text-ellipsis;
+}
+
+.actionBtn {
+  margin-left: $spacing-sm;
+  padding: 8rpx $spacing-md;
+  border-radius: $radius-button;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  background-color: $color-primary-bg;
+  color: $color-primary;
+  flex-shrink: 0;
+}
+
+.salaryRow {
+  padding-left: $spacing-xs;
+}
